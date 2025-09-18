@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @keyframes move {
+      0% {
+        transform: translate(0%, 0);
+      }
+      100% {
+        transform: translate(-100%, 0);
+      }
+    }
+    .wrap {
+      overflow: hidden;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100vw;
+      transform: translateY(-50%);
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      column-gap: 20px;
+      ul {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        width: 100%;
+        column-gap: 20px;
+        /* flex-shrink: 0; */
+        animation: move 8s linear infinite;
+        li {
+          list-style: none;
+          display: flex;
+          width: 400px;
+          height: 40px;
+          flex-shrink: 0;
+          border-radius: 12px;
+          border: 1px solid orange;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          font-size: 20px;
+        }
+      }
+    }
+  </style>
+  <body>
+    <div class="wrap">
+      <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+        <li>5</li>
+        <li>6</li>
+      </ul>
+    </div>
+  </body>
+  <script>
+    window.onload = function () {
+      const wrap = document.querySelector(".wrap");
+      const ulEl = wrap.querySelector("ul");
+      const cloneUl = ulEl.cloneNode(true);
+      wrap.appendChild(cloneUl);
+    };
+  </script>
+</html>
